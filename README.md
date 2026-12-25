@@ -16,6 +16,27 @@ AURELIA is a cybersecurity intelligence platform developed using Python and Stre
 
 The platform helps identify suspicious email characteristics through rule-based analysis, automatically monitor incoming Gmail messages while monitoring is enabled, maintain investigation records, and generate downloadable PDF reports.
 
+## Application Screenshots
+
+### Overview Dashboard
+![AURELIA Overview](assets/overview.png)
+
+### Email Analysis
+![Email Analysis](assets/email_analysis.png)
+
+### Threat Monitoring
+![Threat Monitoring](assets/threat.png)
+
+### Threat Analytics
+![Threat Analytics](assets/threatanalytics.png)
+
+### Analytics Charts
+![Analytics Charts](assets/charts.png)
+
+### Investigation Reports
+![Investigation Reports](assets/investigationreports.png)
+
+
 ## Key Features
 
 ### 1. Email Analysis
