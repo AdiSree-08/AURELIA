@@ -1,0 +1,12 @@
+# Google OAuth credentials and tokens
+credentials/
+token.json
+token.pickle
+
+# Python environment
+.venv/
+__pycache__/
+*.pyc
+aurelia.db
+aurelia_settings.json
+test_gmail.py

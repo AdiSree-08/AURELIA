@@ -1,0 +1,1333 @@
+
+/* =========================================================
+   AURELIA — CYBERSECURITY INTELLIGENCE DESIGN SYSTEM
+   Version 2.0 | Responsive SaaS Dashboard
+========================================================= */
+
+/* OPTIONAL TYPOGRAPHY */
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+
+/* =========================================================
+   1. DESIGN TOKENS — DARK THEME
+========================================================= */
+
+[data-theme="dark"] {
+    --background: #080E1A;
+    --surface: #101A2B;
+    --surface-hover: #19263B;
+    --text-primary: #EAF2FF;
+    --text-secondary: #91A1B8;
+    --accent: #35D6E8;
+    --accent-secondary: #9875F5;
+    --border: #23334B;
+
+    --success: #43D9A3;
+    --warning: #F5BC62;
+    --danger: #FF6B83;
+
+    --glow: rgba(53, 214, 232, 0.12);
+    --shadow: 0 12px 35px rgba(0, 0, 0, 0.22);
+    --input-bg: #111D30;
+}
+
+
+/* =========================================================
+   2. DESIGN TOKENS — LIGHT THEME
+========================================================= */
+
+[data-theme="light"] {
+    --background: #F3F7FC;
+    --surface: #FFFFFF;
+    --surface-hover: #EDF4FB;
+    --text-primary: #17253B;
+    --text-secondary: #687A91;
+    --accent: #089FB7;
+    --accent-secondary: #7957D5;
+    --border: #DCE6F0;
+
+    --success: #159D72;
+    --warning: #C58A25;
+    --danger: #DB526C;
+
+    --glow: rgba(8, 159, 183, 0.08);
+    --shadow: 0 10px 30px rgba(30, 55, 85, 0.07);
+    --input-bg: #FFFFFF;
+}
+
+
+/* =========================================================
+   3. GLOBAL APPLICATION
+========================================================= */
+
+.stApp {
+    background: var(--background);
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif;
+    transition: background 0.25s ease;
+}
+
+.stApp,
+.stApp p,
+.stApp li,
+.stApp label,
+.stApp span {
+    color: var(--text-primary);
+}
+
+.stApp h1,
+.stApp h2,
+.stApp h3,
+.stApp h4 {
+    font-family: 'Space Grotesk', sans-serif;
+    color: var(--text-primary) !important;
+    letter-spacing: -0.5px;
+}
+
+.stApp h1 {
+    font-size: 34px;
+    font-weight: 700;
+}
+
+.stApp h2 {
+    font-size: 25px;
+    font-weight: 650;
+}
+
+.stApp h3 {
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.stApp p {
+    line-height: 1.65;
+}
+
+[data-testid="stCaptionContainer"] p {
+    color: var(--text-secondary) !important;
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   4. MAIN CONTENT AREA
+========================================================= */
+
+[data-testid="stMainBlockContainer"] {
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+    max-width: 1500px;
+}
+
+[data-testid="stVerticalBlock"] {
+    gap: 1rem;
+}
+
+/* Horizontal layout spacing */
+[data-testid="stHorizontalBlock"] {
+    gap: 1.1rem;
+}
+
+
+/* =========================================================
+   5. SIDEBAR
+========================================================= */
+
+[data-testid="stSidebar"] {
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+}
+
+[data-testid="stSidebar"] > div:first-child {
+    background: var(--surface);
+}
+
+[data-testid="stSidebar"] * {
+    color: var(--text-primary);
+}
+
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3 {
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+[data-testid="stSidebar"] hr {
+    border-color: var(--border);
+    margin-top: 15px;
+    margin-bottom: 15px;
+}
+
+/* Sidebar navigation */
+[data-testid="stSidebar"] [role="radiogroup"] {
+    gap: 7px;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label {
+    border: 1px solid transparent;
+    border-radius: 10px;
+    padding: 10px 12px;
+    transition: all 0.2s ease;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label:hover {
+    background: var(--surface-hover);
+    border-color: var(--border);
+}
+
+/* Sidebar radio selected state */
+[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {
+    background: var(--glow);
+    border-color: var(--accent);
+}
+
+
+/* =========================================================
+   6. BRAND HEADER
+========================================================= */
+
+.brand-header {
+    padding: 15px 0 25px 0;
+}
+
+.brand-eyebrow {
+    color: var(--accent) !important;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    margin-bottom: 13px;
+    text-transform: uppercase;
+}
+
+.brand-header h1 {
+    color: var(--text-primary) !important;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 38px;
+    font-weight: 700;
+    letter-spacing: -1.5px;
+    margin-bottom: 8px;
+}
+
+.brand-header p {
+    color: var(--text-secondary) !important;
+    font-size: 14px;
+}
+
+.status-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    margin-top: 22px;
+    text-align: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    color: var(--text-primary);
+}
+
+.status-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: var(--success);
+    border-radius: 50%;
+    margin-right: 8px;
+    box-shadow: 0 0 10px var(--success);
+}
+
+
+/* =========================================================
+   7. SECTION LABELS
+========================================================= */
+
+.section-label {
+    color: var(--accent) !important;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    margin: 12px 0 16px 0;
+    text-transform: uppercase;
+}
+
+.chart-heading {
+    color: var(--text-primary) !important;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    margin: 10px 0 14px 0;
+}
+
+
+/* =========================================================
+   8. INTELLIGENCE METRIC CARDS
+========================================================= */
+
+.metric-card {
+    position: relative;
+    background: linear-gradient(
+        145deg,
+        var(--surface),
+        var(--background)
+    );
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 23px;
+    min-height: 150px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform 0.25s ease,
+                border-color 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.metric-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+    box-shadow: 0 12px 35px var(--glow);
+}
+
+.metric-label {
+    color: var(--text-secondary) !important;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.metric-value {
+    color: var(--text-primary) !important;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 35px;
+    font-weight: 700;
+    margin: 13px 0 5px 0;
+    letter-spacing: -1px;
+}
+
+.metric-description {
+    color: var(--text-secondary) !important;
+    font-size: 12px;
+}
+
+.metric-accent {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    width: 55px;
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent);
+}
+
+
+/* Streamlit native metric cards */
+[data-testid="stMetric"] {
+    background: var(--surface);
+    padding: 19px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+}
+
+[data-testid="stMetricLabel"] {
+    color: var(--text-secondary) !important;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+}
+
+[data-testid="stMetricValue"] {
+    color: var(--accent) !important;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   9. ANALYTICS & CHART PANELS
+========================================================= */
+
+[data-testid="stPlotlyChart"] {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 10px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   10. BUTTONS
+========================================================= */
+
+.stButton button,
+.stDownloadButton button {
+    border-radius: 10px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.stButton button {
+    background: var(--surface);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+}
+
+.stButton button:hover {
+    background: var(--surface-hover);
+    color: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 0 15px var(--glow);
+}
+
+.stDownloadButton button {
+    background: var(--accent) !important;
+    color: #071421 !important;
+    border: 1px solid var(--accent) !important;
+    font-weight: 700 !important;
+}
+
+.stDownloadButton button:hover {
+    filter: brightness(1.1);
+    box-shadow: 0 0 18px var(--glow);
+}
+
+
+/* =========================================================
+   11. INPUTS & TEXT AREAS
+========================================================= */
+
+.stTextInput input,
+.stTextArea textarea,
+.stNumberInput input {
+    background: var(--input-bg) !important;
+    color: var(--text-primary) !important;
+    -webkit-text-fill-color: var(--text-primary) !important;
+    caret-color: var(--accent) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 10px !important;
+    font-family: 'Inter', sans-serif;
+    opacity: 1 !important;
+}
+
+.stTextInput input:focus,
+.stTextArea textarea:focus {
+    border-color: var(--accent) !important;
+    box-shadow: 0 0 0 2px var(--glow) !important;
+}
+
+.stTextInput input::placeholder,
+.stTextArea textarea::placeholder {
+    color: var(--text-secondary) !important;
+    -webkit-text-fill-color: var(--text-secondary) !important;
+    opacity: 1 !important;
+}
+
+.stTextInput label,
+.stTextArea label,
+.stSelectbox label {
+    color: var(--text-primary) !important;
+    font-weight: 500;
+}
+
+
+/* =========================================================
+   12. SELECTBOXES & DROPDOWNS
+========================================================= */
+
+[data-testid="stSelectbox"] [data-baseweb="select"] {
+    background: var(--input-bg) !important;
+    border-radius: 10px !important;
+    border-color: var(--border) !important;
+}
+
+[data-testid="stSelectbox"] [data-baseweb="select"] * {
+    color: var(--text-primary) !important;
+}
+
+[data-testid="stSelectbox"] svg {
+    fill: var(--text-secondary) !important;
+}
+
+[data-baseweb="popover"],
+[data-baseweb="menu"] {
+    background: var(--surface) !important;
+    border: 1px solid var(--border) !important;
+}
+
+[data-baseweb="popover"] li,
+[data-baseweb="menu"] [role="option"] {
+    background: var(--surface) !important;
+    color: var(--text-primary) !important;
+}
+
+[data-baseweb="popover"] li:hover,
+[data-baseweb="menu"] [role="option"]:hover {
+    background: var(--surface-hover) !important;
+}
+
+
+/* =========================================================
+   13. TABS — WORKSPACE NAVIGATION
+========================================================= */
+
+.stTabs [data-baseweb="tab-list"] {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 5px;
+    gap: 5px;
+}
+
+.stTabs [data-baseweb="tab"] {
+    background: transparent;
+    border-radius: 8px;
+    color: var(--text-secondary);
+    font-weight: 600;
+    padding: 10px 16px;
+}
+
+.stTabs [aria-selected="true"] {
+    background: var(--glow) !important;
+    color: var(--accent) !important;
+}
+
+.stTabs [data-baseweb="tab-highlight"] {
+    background: var(--accent) !important;
+}
+
+.stTabs [data-baseweb="tab-border"] {
+    background: transparent !important;
+}
+
+
+/* =========================================================
+   14. EXPANDERS & CONTAINERS
+========================================================= */
+
+[data-testid="stExpander"] {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    overflow: hidden;
+}
+
+[data-testid="stExpander"] summary {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+[data-testid="stVerticalBlockBorderWrapper"] {
+    border-color: var(--border) !important;
+    border-radius: 14px;
+}
+
+
+/* =========================================================
+   15. DATA TABLES
+========================================================= */
+
+[data-testid="stDataFrame"] {
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    overflow: hidden;
+}
+
+[data-testid="stDataFrame"] * {
+    font-family: 'Inter', sans-serif;
+}
+
+
+/* =========================================================
+   16. ALERTS & STATUS MESSAGES
+========================================================= */
+
+[data-testid="stAlert"] {
+    background: var(--surface) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 12px !important;
+    color: var(--text-primary) !important;
+}
+
+[data-testid="stAlert"] p,
+[data-testid="stAlert"] div,
+[data-testid="stAlert"] [data-testid="stMarkdownContainer"] {
+    color: var(--text-primary) !important;
+    -webkit-text-fill-color: var(--text-primary) !important;
+}
+
+
+/* =========================================================
+   17. DIVIDERS
+========================================================= */
+
+hr {
+    border-color: var(--border) !important;
+    opacity: 0.8;
+}
+
+
+/* =========================================================
+   18. SCROLLBAR
+========================================================= */
+
+::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);
+}
+
+
+/* =========================================================
+   19. RESPONSIVE LAYOUT
+========================================================= */
+
+@media (max-width: 900px) {
+
+    [data-testid="stMainBlockContainer"] {
+        padding: 1.2rem 1rem 2rem 1rem;
+    }
+
+    .brand-header h1 {
+        font-size: 30px;
+    }
+
+    .metric-card {
+        padding: 17px;
+        min-height: 130px;
+    }
+
+    .metric-value {
+        font-size: 29px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .brand-header h1 {
+        font-size: 26px;
+    }
+
+    .section-label {
+        font-size: 9px;
+    }
+
+    .metric-card {
+        min-height: 115px;
+        padding: 14px;
+    }
+
+    .metric-value {
+        font-size: 25px;
+    }
+
+    .stTabs [data-baseweb="tab"] {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+}
+
+
+/* =========================================================
+   20. STREAMLIT CLEANUP
+========================================================= */
+
+/* Remove excess decoration */
+#MainMenu {
+    visibility: hidden;
+}
+
+footer {
+    visibility: hidden;
+}
+
+/* Keep header transparent */
+[data-testid="stHeader"] {
+    background: transparent;
+}
+
+/* Consistent focus accessibility */
+*:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* =========================================================
+   AURELIA — PREMIUM SIDEBAR
+========================================================= */
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 4px 28px 4px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 25px;
+}
+
+.sidebar-brand-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--glow);
+    border: 1px solid var(--accent);
+    border-radius: 12px;
+    color: var(--accent);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.sidebar-brand-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--text-primary);
+}
+
+.sidebar-brand-subtitle {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: var(--text-secondary);
+    margin-top: 3px;
+}
+
+.sidebar-section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    color: var(--text-secondary);
+    margin: 12px 0 14px 5px;
+}
+
+.sidebar-bottom-spacer {
+    height: 35px;
+}
+
+.sidebar-footer {
+    padding: 15px 10px;
+    margin-top: 18px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: var(--text-primary);
+}
+
+.sidebar-footer-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    background: var(--success);
+    border-radius: 50%;
+    margin-right: 7px;
+    box-shadow: 0 0 8px var(--success);
+}
+
+.sidebar-version {
+    color: var(--text-secondary);
+    margin-top: 9px;
+    font-size: 9px;
+}
+
+/* Sidebar navigation active state */
+[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {
+    background: var(--glow) !important;
+    border: 1px solid var(--accent) !important;
+    border-radius: 10px;
+}
+
+/* Sidebar navigation spacing */
+[data-testid="stSidebar"] [role="radiogroup"] label {
+    padding: 11px 12px;
+    margin-bottom: 5px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    transition: all 0.2s ease;
+}
+
+/* =========================================
+   AURELIA — NEON CYBERPUNK ENHANCEMENTS
+========================================= */
+
+/* Neon background atmosphere */
+[data-theme="dark"] .stApp {
+    background:
+        radial-gradient(
+            ellipse at 10% 5%,
+            rgba(53, 214, 232, 0.09),
+            transparent 35%
+        ),
+        radial-gradient(
+            ellipse at 90% 20%,
+            rgba(152, 117, 245, 0.09),
+            transparent 35%
+        ),
+        var(--background);
+}
+
+/* Neon metric cards */
+.metric-card {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(53, 214, 232, 0.35) !important;
+    border-radius: 15px;
+    background: linear-gradient(
+        135deg,
+        rgba(16, 26, 43, 0.98),
+        rgba(22, 35, 57, 0.95)
+    ) !important;
+    box-shadow:
+        0 0 12px rgba(53, 214, 232, 0.08),
+        inset 0 0 18px rgba(53, 214, 232, 0.035);
+    transition: all 0.3s ease;
+}
+
+.metric-card:hover {
+    transform: translateY(-4px);
+    border-color: #35D6E8 !important;
+    box-shadow:
+        0 0 12px rgba(53, 214, 232, 0.3),
+        0 0 28px rgba(53, 214, 232, 0.15),
+        inset 0 0 20px rgba(53, 214, 232, 0.07);
+}
+
+/* Neon metric values */
+.metric-value {
+    color: #35D6E8 !important;
+    text-shadow:
+        0 0 8px rgba(53, 214, 232, 0.5),
+        0 0 20px rgba(53, 214, 232, 0.2);
+}
+
+/* Neon section labels */
+.section-label {
+    color: #35D6E8 !important;
+    text-shadow: 0 0 9px rgba(53, 214, 232, 0.35);
+}
+
+/* Glass-like analytics panels */
+[data-theme="dark"] [data-testid="stVerticalBlockBorderWrapper"] {
+    border-color: rgba(53, 214, 232, 0.18) !important;
+    box-shadow:
+        0 0 15px rgba(53, 214, 232, 0.035);
+}
+
+/* Neon sidebar active navigation */
+[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {
+    box-shadow:
+        0 0 10px rgba(53, 214, 232, 0.18),
+        inset 0 0 12px rgba(53, 214, 232, 0.07);
+}
+
+/* Neon buttons */
+.stButton > button {
+    border: 1px solid rgba(53, 214, 232, 0.45) !important;
+    transition: all 0.25s ease;
+}
+
+.stButton > button:hover {
+    border-color: #35D6E8 !important;
+    box-shadow:
+        0 0 10px rgba(53, 214, 232, 0.35),
+        0 0 22px rgba(53, 214, 232, 0.15);
+}
+
+/* Neon status glow */
+.sidebar-footer-dot {
+    box-shadow:
+        0 0 6px #43D9A3,
+        0 0 14px rgba(67, 217, 163, 0.7);
+}
+
+/* Violet accent glow */
+[data-theme="dark"] .chart-heading {
+    color: #A78BFA !important;
+    text-shadow: 0 0 10px rgba(167, 139, 250, 0.3);
+}
+
+/* Light theme: restrained neon */
+[data-theme="light"] .metric-card {
+    border: 1px solid rgba(8, 159, 183, 0.25) !important;
+    box-shadow: 0 5px 20px rgba(8, 159, 183, 0.07);
+}
+
+[data-theme="light"] .metric-value {
+    color: #089FB7 !important;
+}
+
+/* =========================================
+   AURELIA — NEON GLASS ANALYTICS PANELS
+========================================= */
+
+[data-theme="dark"] [data-testid="stVerticalBlockBorderWrapper"] {
+    position: relative;
+    border: 1px solid rgba(53, 214, 232, 0.28) !important;
+    border-radius: 16px !important;
+
+    background: linear-gradient(
+        145deg,
+        rgba(17, 30, 49, 0.96),
+        rgba(12, 23, 40, 0.98)
+    ) !important;
+
+    box-shadow:
+        0 0 12px rgba(53, 214, 232, 0.07),
+        inset 0 0 18px rgba(53, 214, 232, 0.025);
+
+    transition: all 0.3s ease;
+}
+
+[data-theme="dark"] [data-testid="stVerticalBlockBorderWrapper"]:hover {
+    border-color: rgba(53, 214, 232, 0.65) !important;
+
+    box-shadow:
+        0 0 12px rgba(53, 214, 232, 0.16),
+        0 0 28px rgba(53, 214, 232, 0.09),
+        inset 0 0 20px rgba(53, 214, 232, 0.045);
+}
+
+/* Neon chart headings */
+[data-theme="dark"] .chart-heading {
+    color: #A78BFA !important;
+    text-shadow:
+        0 0 7px rgba(167, 139, 250, 0.45),
+        0 0 16px rgba(167, 139, 250, 0.2);
+}
+
+/* Neon section dividers */
+[data-theme="dark"] hr {
+    border-color: rgba(53, 214, 232, 0.2) !important;
+    box-shadow: 0 0 5px rgba(53, 214, 232, 0.12);
+}
+
+/* =========================================================
+   AURELIA — HOLOGRAPHIC INTERACTION SYSTEM
+   Investigation Reports / Archive Controls
+========================================================= */
+
+/* -----------------------------------------
+   HOLOGRAPHIC EXPANDER PANELS
+----------------------------------------- */
+
+[data-testid="stExpander"] {
+    border: 1px solid rgba(53, 214, 232, 0.25) !important;
+    border-radius: 13px !important;
+    background: rgba(12, 24, 43, 0.72) !important;
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        transform 0.3s ease;
+}
+
+[data-testid="stExpander"]:hover {
+    border-color: rgba(53, 214, 232, 0.75) !important;
+    box-shadow:
+        0 0 10px rgba(53, 214, 232, 0.18),
+        0 0 25px rgba(53, 214, 232, 0.09),
+        inset 0 0 18px rgba(53, 214, 232, 0.035);
+}
+
+[data-testid="stExpander"] summary {
+    transition: background 0.25s ease;
+}
+
+[data-testid="stExpander"] summary:hover {
+    background: rgba(53, 214, 232, 0.055);
+}
+
+/* -----------------------------------------
+   HOLOGRAPHIC PDF DOWNLOAD BUTTON
+----------------------------------------- */
+
+.stDownloadButton button {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(53, 214, 232, 0.75) !important;
+    border-radius: 10px !important;
+
+    background: linear-gradient(
+        105deg,
+        #159CB4,
+        #35D6E8,
+        #8AABFF
+    ) !important;
+
+    color: #071421 !important;
+
+    box-shadow:
+        0 0 10px rgba(53, 214, 232, 0.25),
+        0 0 22px rgba(53, 214, 232, 0.12);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        filter 0.25s ease;
+}
+
+.stDownloadButton button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.12);
+
+    box-shadow:
+        0 0 12px rgba(53, 214, 232, 0.55),
+        0 0 28px rgba(53, 214, 232, 0.28),
+        0 0 45px rgba(152, 117, 245, 0.12);
+}
+
+/* -----------------------------------------
+   HOLOGRAPHIC METRIC INTERACTION
+----------------------------------------- */
+
+[data-testid="stMetric"] {
+    transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+[data-theme="dark"] [data-testid="stMetric"]:hover {
+    transform: translateY(-3px);
+    border-color: rgba(53, 214, 232, 0.65);
+
+    box-shadow:
+        0 0 12px rgba(53, 214, 232, 0.18),
+        0 0 25px rgba(53, 214, 232, 0.08),
+        inset 0 0 15px rgba(53, 214, 232, 0.035);
+}
+
+/* -----------------------------------------
+   LIGHT THEME INTERACTION
+----------------------------------------- */
+
+[data-theme="light"] [data-testid="stExpander"]:hover {
+    border-color: rgba(8, 159, 183, 0.65) !important;
+    box-shadow:
+        0 0 12px rgba(8, 159, 183, 0.12),
+        0 5px 18px rgba(8, 159, 183, 0.07);
+}
+
+[data-theme="light"] .stDownloadButton button {
+    box-shadow: 0 3px 14px rgba(8, 159, 183, 0.15);
+}
+
+[data-theme="light"] .stDownloadButton button:hover {
+    box-shadow:
+        0 0 15px rgba(8, 159, 183, 0.3),
+        0 5px 18px rgba(8, 159, 183, 0.15);
+}
+
+/* -----------------------------------------
+   REDUCED MOTION ACCESSIBILITY
+----------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+    [data-testid="stExpander"],
+    [data-testid="stMetric"],
+    .stDownloadButton button {
+        transition: none !important;
+        transform: none !important;
+    }
+}
+
+/* =========================================================
+   AURELIA — FUTURISTIC NEON SIDEBAR
+========================================================= */
+
+/* SIDEBAR BACKGROUND */
+[data-testid="stSidebar"] {
+    background:
+        radial-gradient(
+            circle at 10% 5%,
+            rgba(53, 214, 232, 0.13),
+            transparent 34%
+        ),
+        radial-gradient(
+            circle at 90% 65%,
+            rgba(151, 91, 255, 0.12),
+            transparent 38%
+        ),
+        linear-gradient(
+            160deg,
+            #0A1423 0%,
+            #101B30 48%,
+            #0B1728 100%
+        ) !important;
+
+    border-right: 1px solid rgba(53, 214, 232, 0.28);
+
+    box-shadow:
+        5px 0 30px rgba(0, 0, 0, 0.25),
+        1px 0 18px rgba(53, 214, 232, 0.08);
+}
+
+/* SIDEBAR CONTENT */
+[data-testid="stSidebar"] > div:first-child {
+    background: transparent !important;
+}
+
+/* BRAND CONTAINER */
+[data-testid="stSidebar"] .sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 12px 24px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid rgba(53, 214, 232, 0.20);
+}
+
+/* BRAND ICON */
+[data-testid="stSidebar"] .sidebar-brand-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 25px;
+    font-weight: 800;
+    color: #E9FCFF;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(53, 214, 232, 0.30),
+            rgba(151, 91, 255, 0.28)
+        );
+
+    border: 1px solid rgba(53, 214, 232, 0.75);
+    border-radius: 14px;
+
+    box-shadow:
+        0 0 10px rgba(53, 214, 232, 0.45),
+        0 0 25px rgba(53, 214, 232, 0.20),
+        inset 0 0 15px rgba(53, 214, 232, 0.15);
+}
+
+/* BRAND NAME */
+[data-testid="stSidebar"] .sidebar-brand-name {
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: #EAFBFF;
+
+    text-shadow:
+        0 0 8px rgba(53, 214, 232, 0.75),
+        0 0 20px rgba(53, 214, 232, 0.35);
+}
+
+/* BRAND SUBTITLE */
+[data-testid="stSidebar"] .sidebar-brand-subtitle {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    color: #55DDED;
+    margin-top: 4px;
+
+    text-shadow: 0 0 8px rgba(53, 214, 232, 0.4);
+}
+
+/* SECTION LABELS */
+[data-testid="stSidebar"] .sidebar-section-label {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    color: #6D91A8;
+
+    margin: 20px 0 12px 5px;
+    text-shadow: 0 0 8px rgba(53, 214, 232, 0.15);
+}
+
+/* NAVIGATION RADIO GROUP */
+[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] {
+    gap: 9px;
+}
+
+/* NAVIGATION ITEMS */
+[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] label {
+    position: relative;
+
+    padding: 12px 13px;
+    border-radius: 11px;
+
+    border: 1px solid transparent;
+
+    background: rgba(255, 255, 255, 0.025);
+
+    transition:
+        background 0.25s ease,
+        border 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.25s ease;
+}
+
+/* NAVIGATION TEXT */
+[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] label p {
+    color: #AFC4D8 !important;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+
+    transition: color 0.25s ease;
+}
+
+/* HOVER EFFECT */
+[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] label:hover {
+    background:
+        linear-gradient(
+            100deg,
+            rgba(53, 214, 232, 0.13),
+            rgba(151, 91, 255, 0.09)
+        );
+
+    border-color: rgba(53, 214, 232, 0.35);
+
+    box-shadow:
+        0 0 12px rgba(53, 214, 232, 0.12),
+        inset 0 0 12px rgba(53, 214, 232, 0.04);
+
+    transform: translateX(3px);
+}
+
+[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] label:hover p {
+    color: #E8FCFF !important;
+}
+
+/* ACTIVE NAVIGATION ITEM */
+[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] label:has(input:checked) {
+    background:
+        linear-gradient(
+            105deg,
+            rgba(53, 214, 232, 0.20),
+            rgba(151, 91, 255, 0.16)
+        ) !important;
+
+    border: 1px solid rgba(53, 214, 232, 0.70) !important;
+
+    box-shadow:
+        0 0 9px rgba(53, 214, 232, 0.28),
+        0 0 22px rgba(53, 214, 232, 0.13),
+        inset 0 0 16px rgba(53, 214, 232, 0.08);
+}
+
+/* ACTIVE NAVIGATION TEXT */
+[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] label:has(input:checked) p {
+    color: #F0FDFF !important;
+    font-weight: 800 !important;
+
+    text-shadow:
+        0 0 8px rgba(53, 214, 232, 0.65);
+}
+
+/* HIDE DEFAULT RADIO CIRCLES */
+[data-testid="stSidebar"] [data-testid="stRadio"] input {
+    accent-color: #35D6E8;
+}
+
+/* DIVIDERS */
+[data-testid="stSidebar"] hr {
+    border-color: rgba(53, 214, 232, 0.20) !important;
+    box-shadow: 0 0 8px rgba(53, 214, 232, 0.10);
+}
+
+/* THEME SELECTBOX */
+[data-testid="stSidebar"] [data-testid="stSelectbox"] > div > div {
+    background: rgba(53, 214, 232, 0.055) !important;
+
+    border: 1px solid rgba(53, 214, 232, 0.30) !important;
+    border-radius: 10px !important;
+
+    box-shadow:
+        0 0 10px rgba(53, 214, 232, 0.07);
+}
+
+[data-testid="stSidebar"] [data-testid="stSelectbox"] > div > div:hover {
+    border-color: rgba(53, 214, 232, 0.70) !important;
+
+    box-shadow:
+        0 0 12px rgba(53, 214, 232, 0.20);
+}
+
+/* SIDEBAR FOOTER */
+[data-testid="stSidebar"] .sidebar-footer {
+    margin-top: 20px;
+    padding: 15px 12px;
+
+    border: 1px solid rgba(53, 214, 232, 0.22);
+    border-radius: 12px;
+
+    background:
+        linear-gradient(
+            110deg,
+            rgba(53, 214, 232, 0.08),
+            rgba(151, 91, 255, 0.08)
+        );
+
+    color: #A9C5D6;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+
+    box-shadow:
+        0 0 15px rgba(53, 214, 232, 0.07),
+        inset 0 0 12px rgba(53, 214, 232, 0.035);
+}
+
+/* OPERATIONAL STATUS DOT */
+[data-testid="stSidebar"] .sidebar-footer-dot {
+    display: inline-block;
+
+    width: 7px;
+    height: 7px;
+
+    margin-right: 8px;
+    border-radius: 50%;
+
+    background: #43E6B0;
+
+    box-shadow:
+        0 0 6px #43E6B0,
+        0 0 14px rgba(67, 230, 176, 0.75);
+}
+
+/* VERSION TEXT */
+[data-testid="stSidebar"] .sidebar-version {
+    margin-top: 9px;
+
+    color: #55DDED;
+    font-size: 9px;
+    letter-spacing: 2px;
+
+    text-shadow: 0 0 8px rgba(53, 214, 232, 0.35);
+}
+
+/* SIDEBAR SPACER */
+[data-testid="stSidebar"] .sidebar-bottom-spacer {
+    min-height: 20px;
+}
+
